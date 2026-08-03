@@ -24,6 +24,7 @@
             <th class="text-center">Prediksi (jam)</th>
             <th class="text-center">Aktual (jam)</th>
             <th class="text-center">Error</th>
+            <th class="text-center">Penilaian</th>
             <th class="text-center">Status</th>
             <th class="text-center">Aksi</th>
           </tr>
@@ -108,6 +109,7 @@ $(document).ready(function () {
             },
             { data: 'aktual_display', name: 'aktual_jam', className: 'text-center', orderable: false },
             { data: 'error_val', className: 'text-center', orderable: false },
+            { data: 'penilaian', className: 'text-center', orderable: false, searchable: false },
             { data: 'status_badge', name: 'status', className: 'text-center', orderable: false },
             { data: 'action', orderable: false, searchable: false, className: 'text-center' },
         ],

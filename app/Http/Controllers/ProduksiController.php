@@ -157,6 +157,7 @@ class ProduksiController extends Controller
                     $class = $map[$row->status] ?? 'tag-blue';
                     return '<span class="tag ' . $class . '">' . $row->status . '</span>';
                 })
+                ->addColumn('penilaian', fn ($row) => $this->penilaianTag($row))
                 ->addColumn('action', function ($row) {
                     $aktual = $row->aktual_jam ?? 'null';
                     return '
@@ -167,7 +168,7 @@ class ProduksiController extends Controller
                         </button>
                     ';
                 })
-                ->rawColumns(['status_badge', 'aktual_display', 'error_val', 'action'])
+                ->rawColumns(['status_badge', 'aktual_display', 'error_val', 'penilaian', 'action'])
                 ->make(true);
         }
     }
@@ -193,19 +194,24 @@ class ProduksiController extends Controller
                     }
                     return 0;
                 })
-                ->addColumn('penilaian', function ($row) {
-                    if ($row->aktual_jam > 0) {
-                        $pct = abs($row->aktual_jam - $row->prediksi_jam) / $row->aktual_jam * 100;
-                    } else {
-                        $pct = 0;
-                    }
-                    if ($pct <= 5)       return '<span class="tag tag-green">Baik</span>';
-                    elseif ($pct <= 10)  return '<span class="tag tag-brown">Cukup</span>';
-                    else                 return '<span class="tag" style="background:#fde8e8;color:#c0392b;">Kurang</span>';
-                })
+                ->addColumn('penilaian', fn ($row) => $this->penilaianTag($row))
                 ->rawColumns(['penilaian'])
                 ->make(true);
         }
+    }
+
+    // Penilaian akurasi prediksi: error <=5% Baik, <=10% Cukup, sisanya Kurang
+    private function penilaianTag($row): string
+    {
+        if (!$row->aktual_jam || !$row->prediksi_jam) {
+            return '<span style="color:#ccc">-</span>';
+        }
+
+        $pct = abs($row->aktual_jam - $row->prediksi_jam) / $row->aktual_jam * 100;
+
+        if ($pct <= 5)      return '<span class="tag tag-green">Baik</span>';
+        elseif ($pct <= 10) return '<span class="tag tag-brown">Cukup</span>';
+        else                return '<span class="tag" style="background:#fde8e8;color:#c0392b;">Kurang</span>';
     }
 
     public function getModelMetrics()
