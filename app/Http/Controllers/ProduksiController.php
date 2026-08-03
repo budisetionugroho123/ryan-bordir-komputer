@@ -201,7 +201,7 @@ class ProduksiController extends Controller
                     }
                     if ($pct <= 5)       return '<span class="tag tag-green">Baik</span>';
                     elseif ($pct <= 10)  return '<span class="tag tag-brown">Cukup</span>';
-                    else                 return '<span class="tag tag-blue">Kurang</span>';
+                    else                 return '<span class="tag" style="background:#fde8e8;color:#c0392b;">Kurang</span>';
                 })
                 ->rawColumns(['penilaian'])
                 ->make(true);

@@ -515,19 +515,11 @@ $(document).ready(function () {
               render: r => {
                   if (!r.aktual_jam || r.aktual_jam == 0) return '-';
                   const e = (Math.abs(r.aktual_jam - r.prediksi_jam) / r.aktual_jam * 100).toFixed(1);
-                  const c = e <= 10 ? '#2d6a4f' : e <= 25 ? '#e67e22' : '#c0392b';
+                  const c = e <= 5 ? '#2d6a4f' : e <= 10 ? '#e67e22' : '#c0392b';
                   return '<b style="color:' + c + '">' + e + '%</b>';
               }
             },
-            { data: null, orderable:false, searchable:false,
-              render: r => {
-                  if (!r.aktual_jam || r.aktual_jam == 0) return '-';
-                  const e = Math.abs(r.aktual_jam - r.prediksi_jam) / r.aktual_jam * 100;
-                  if (e <= 10) return '<span class="tag tag-green">✅ Akurat</span>';
-                  if (e <= 25) return '<span class="tag tag-brown">⚠️ Cukup</span>';
-                  return '<span class="tag" style="background:#fde8e8;color:#c0392b;">❌ Deviasi</span>';
-              }
-            },
+            { data: 'penilaian', orderable:false, searchable:false },
         ],
         language: {
             processing: "Memuat data...", search: "Cari:",
